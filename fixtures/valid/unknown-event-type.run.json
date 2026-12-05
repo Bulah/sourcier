@@ -1,0 +1,174 @@
+{
+  "format": "sourcier.run",
+  "v": 1,
+  "events": [
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 0,
+      "ts": "2026-11-18T10:00:00.400Z",
+      "type": "run.started",
+      "payload": {
+        "question_id": "qst_1",
+        "question": "When was the Cape Orrin lighthouse first lit?",
+        "provider": "fixture",
+        "model": "handwritten"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 1,
+      "ts": "2026-11-18T10:00:00.800Z",
+      "type": "query.issued",
+      "payload": {
+        "query_id": "q_1",
+        "text": "Cape Orrin lighthouse first lit"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 2,
+      "ts": "2026-11-18T10:00:00.820Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_01",
+        "from": "q_1",
+        "to": "qst_1",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 3,
+      "ts": "2026-11-18T10:00:01.220Z",
+      "type": "source.listed",
+      "payload": {
+        "source_id": "src_1",
+        "url": "https://lights.example/cape-orrin",
+        "title": "Cape Orrin light",
+        "snippet": "The lighthouse at Cape Orrin was first lit in 1851…"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 4,
+      "ts": "2026-11-18T10:00:01.240Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_02",
+        "from": "src_1",
+        "to": "q_1",
+        "relation": "derived_from",
+        "origin": "pipeline",
+        "meta": {
+          "rank": 1
+        }
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 5,
+      "ts": "2026-11-18T10:00:02.190Z",
+      "type": "source.opened",
+      "payload": {
+        "source_id": "src_1",
+        "snapshot_id": "snap_1",
+        "content_hash": "c93ec948410bdb1a14b176b71329ac13c400d6005a0b882e67567aa6b826b374",
+        "fetched_at": "2026-11-18T10:00:02.140Z",
+        "http_status": 200,
+        "char_count": 89
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 6,
+      "ts": "2026-11-18T10:00:02.490Z",
+      "type": "passage.retained",
+      "payload": {
+        "passage_id": "p_1",
+        "source_id": "src_1",
+        "snapshot_id": "snap_1",
+        "start": 0,
+        "end": 51,
+        "text": "The lighthouse at Cape Orrin was first lit in 1851."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 7,
+      "ts": "2026-11-18T10:00:02.510Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_03",
+        "from": "p_1",
+        "to": "src_1",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 8,
+      "ts": "2026-11-18T10:00:02.910Z",
+      "type": "model.note",
+      "payload": {
+        "text": "An event type introduced by a later schema version."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 9,
+      "ts": "2026-11-18T10:00:03.310Z",
+      "type": "claim.emitted",
+      "payload": {
+        "claim_id": "c_1",
+        "index": 0,
+        "text": "The Cape Orrin lighthouse was first lit in 1851."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 10,
+      "ts": "2026-11-18T10:00:03.330Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_04",
+        "from": "p_1",
+        "to": "c_1",
+        "relation": "supports",
+        "origin": "model"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_small",
+      "seq": 11,
+      "ts": "2026-11-18T10:00:03.730Z",
+      "type": "run.completed",
+      "payload": {
+        "status": "ok"
+      }
+    }
+  ],
+  "snapshots": {
+    "snap_1": {
+      "source_id": "src_1",
+      "url": "https://lights.example/cape-orrin",
+      "title": "Cape Orrin light",
+      "fetched_at": "2026-11-18T10:00:02.140Z",
+      "content_hash": "c93ec948410bdb1a14b176b71329ac13c400d6005a0b882e67567aa6b826b374",
+      "text": "The lighthouse at Cape Orrin was first lit in 1851. Its lamp burned whale oil until 1884."
+    }
+  }
+}

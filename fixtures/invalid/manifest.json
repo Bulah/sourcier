@@ -1,0 +1,50 @@
+{
+  "seq-gap.run.json": {
+    "expect": [
+      "seq.not_contiguous"
+    ],
+    "about": "Invariant 1: seq jumps from 3 to 5."
+  },
+  "seq-not-from-zero.run.json": {
+    "expect": [
+      "seq.not_contiguous"
+    ],
+    "about": "Invariant 1: seq starts at 1."
+  },
+  "first-event-not-run-started.run.json": {
+    "expect": [
+      "run.started_not_first"
+    ],
+    "about": "Invariant 2: the log opens with an event of another type; run.started never comes."
+  },
+  "run-completed-not-last.run.json": {
+    "expect": [
+      "run.completed_not_last"
+    ],
+    "about": "Invariant 2: a claim is emitted after run.completed."
+  },
+  "reference-before-definition.run.json": {
+    "expect": [
+      "ref.unknown"
+    ],
+    "about": "Invariant 3: a link names the claim before claim.emitted."
+  },
+  "passage-text-mismatch.run.json": {
+    "expect": [
+      "passage.text_mismatch"
+    ],
+    "about": "Invariant 4: the passage range is shifted by one character, so text no longer equals the slice."
+  },
+  "source-opened-not-listed.run.json": {
+    "expect": [
+      "source.not_listed"
+    ],
+    "about": "Invariant 5: source.opened targets a source that was never listed."
+  },
+  "source-failed-not-listed.run.json": {
+    "expect": [
+      "source.not_listed"
+    ],
+    "about": "Invariant 5: source.failed targets a source that was never listed."
+  }
+}

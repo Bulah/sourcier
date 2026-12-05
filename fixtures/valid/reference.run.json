@@ -1,0 +1,603 @@
+{
+  "format": "sourcier.run",
+  "v": 1,
+  "events": [
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 0,
+      "ts": "2026-11-18T09:30:00.400Z",
+      "type": "run.started",
+      "payload": {
+        "question_id": "qst_mill",
+        "question": "When was the Halvern tide mill built, and is it still working today?",
+        "provider": "fixture",
+        "model": "handwritten"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 1,
+      "ts": "2026-11-18T09:30:00.800Z",
+      "type": "query.issued",
+      "payload": {
+        "query_id": "q_built",
+        "text": "Halvern tide mill date built"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 2,
+      "ts": "2026-11-18T09:30:00.820Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_01",
+        "from": "q_built",
+        "to": "qst_mill",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 3,
+      "ts": "2026-11-18T09:30:00.880Z",
+      "type": "source.listed",
+      "payload": {
+        "source_id": "src_trust",
+        "url": "https://halvern-mill-trust.example/history",
+        "title": "History of the mill — Halvern Tide Mill Trust",
+        "snippet": "The mill was built in 1687 for Josiah Penhallow, a grain merchant who held the lease on the creek…"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 4,
+      "ts": "2026-11-18T09:30:00.900Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_02",
+        "from": "src_trust",
+        "to": "q_built",
+        "relation": "derived_from",
+        "origin": "pipeline",
+        "meta": {
+          "rank": 1
+        }
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 5,
+      "ts": "2026-11-18T09:30:00.960Z",
+      "type": "source.listed",
+      "payload": {
+        "source_id": "src_gazetteer",
+        "url": "https://coastal-gazetteer.example/entries/halvern",
+        "title": "Halvern — The Coastal Gazetteer",
+        "snippet": "Halvern is a village and former port on the north bank of the Saltmarsh estuary… Notable buildings: tide mill…"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 6,
+      "ts": "2026-11-18T09:30:00.980Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_03",
+        "from": "src_gazetteer",
+        "to": "q_built",
+        "relation": "derived_from",
+        "origin": "pipeline",
+        "meta": {
+          "rank": 2
+        }
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 7,
+      "ts": "2026-11-18T09:30:01.040Z",
+      "type": "source.listed",
+      "payload": {
+        "source_id": "src_blog",
+        "url": "https://slow-estuaries.example/2024/a-day-in-halvern",
+        "title": "A day in Halvern: mudflats, oysters and an old mill",
+        "snippet": "We spent a slow Saturday in Halvern. The old tide mill is worth the detour, and the oysters are better…"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 8,
+      "ts": "2026-11-18T09:30:01.060Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_04",
+        "from": "src_blog",
+        "to": "q_built",
+        "relation": "derived_from",
+        "origin": "pipeline",
+        "meta": {
+          "rank": 3
+        }
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 9,
+      "ts": "2026-11-18T09:30:02.010Z",
+      "type": "source.opened",
+      "payload": {
+        "source_id": "src_trust",
+        "snapshot_id": "snap_trust",
+        "content_hash": "b3babe1bcf2fa86b3ff8df7293b1482cf35ae6c7793a00ecbc55d500dd204cc5",
+        "fetched_at": "2026-11-18T09:30:01.960Z",
+        "http_status": 200,
+        "char_count": 1573
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 10,
+      "ts": "2026-11-18T09:30:02.310Z",
+      "type": "passage.retained",
+      "payload": {
+        "passage_id": "p_built_1687",
+        "source_id": "src_trust",
+        "snapshot_id": "snap_trust",
+        "start": 361,
+        "end": 459,
+        "text": "The mill was built in 1687 for Josiah Penhallow, a grain merchant who held the lease on the creek."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 11,
+      "ts": "2026-11-18T09:30:02.330Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_05",
+        "from": "p_built_1687",
+        "to": "src_trust",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 12,
+      "ts": "2026-11-18T09:30:03.280Z",
+      "type": "source.opened",
+      "payload": {
+        "source_id": "src_gazetteer",
+        "snapshot_id": "snap_gazetteer",
+        "content_hash": "55559ab87369bd71ecb543a77d44fdc9c4316ca586d9b7bb4ff635ec16666644",
+        "fetched_at": "2026-11-18T09:30:03.230Z",
+        "http_status": 200,
+        "char_count": 821
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 13,
+      "ts": "2026-11-18T09:30:03.580Z",
+      "type": "passage.retained",
+      "payload": {
+        "passage_id": "p_erected_1712",
+        "source_id": "src_gazetteer",
+        "snapshot_id": "snap_gazetteer",
+        "start": 385,
+        "end": 501,
+        "text": "The tide mill at the head of the creek was erected in 1712 and is among the better preserved examples in the region."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 14,
+      "ts": "2026-11-18T09:30:03.600Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_06",
+        "from": "p_erected_1712",
+        "to": "src_gazetteer",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 15,
+      "ts": "2026-11-18T09:30:04.000Z",
+      "type": "query.issued",
+      "payload": {
+        "query_id": "q_working",
+        "text": "Halvern tide mill still working today"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 16,
+      "ts": "2026-11-18T09:30:04.020Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_07",
+        "from": "q_working",
+        "to": "qst_mill",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 17,
+      "ts": "2026-11-18T09:30:04.040Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_08",
+        "from": "src_trust",
+        "to": "q_working",
+        "relation": "derived_from",
+        "origin": "pipeline",
+        "meta": {
+          "rank": 1
+        }
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 18,
+      "ts": "2026-11-18T09:30:04.100Z",
+      "type": "source.listed",
+      "payload": {
+        "source_id": "src_courier",
+        "url": "https://estuary-courier.example/news/tide-mill-turns-again",
+        "title": "Halvern tide mill turns again after 78 years — Estuary Courier",
+        "snippet": "The great wheel at Halvern tide mill turned under its own tide on Saturday for the first time since the flood of 1931…"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 19,
+      "ts": "2026-11-18T09:30:04.120Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_09",
+        "from": "src_courier",
+        "to": "q_working",
+        "relation": "derived_from",
+        "origin": "pipeline",
+        "meta": {
+          "rank": 2
+        }
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 20,
+      "ts": "2026-11-18T09:30:04.420Z",
+      "type": "passage.retained",
+      "payload": {
+        "passage_id": "p_flood_1931",
+        "source_id": "src_trust",
+        "snapshot_id": "snap_trust",
+        "start": 1120,
+        "end": 1199,
+        "text": "In January 1931 a storm surge overtopped the dam and breached it in two places."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 21,
+      "ts": "2026-11-18T09:30:04.440Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_10",
+        "from": "p_flood_1931",
+        "to": "src_trust",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 22,
+      "ts": "2026-11-18T09:30:05.390Z",
+      "type": "source.opened",
+      "payload": {
+        "source_id": "src_courier",
+        "snapshot_id": "snap_courier",
+        "content_hash": "8c7ba04aea36be4bfd0d2e71411f56ed5a2e0498cf1d31fcdd223847f41adff6",
+        "fetched_at": "2026-11-18T09:30:05.340Z",
+        "http_status": 200,
+        "char_count": 1068
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 23,
+      "ts": "2026-11-18T09:30:05.690Z",
+      "type": "passage.retained",
+      "payload": {
+        "passage_id": "p_reopened_2009",
+        "source_id": "src_courier",
+        "snapshot_id": "snap_courier",
+        "start": 396,
+        "end": 583,
+        "text": "After thirteen years of volunteer work, the mill ground its first sack of wheat in June 2009. It now mills on open days only, held on the first Sunday of each month from April to October."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 24,
+      "ts": "2026-11-18T09:30:05.710Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_11",
+        "from": "p_reopened_2009",
+        "to": "src_courier",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 25,
+      "ts": "2026-11-18T09:30:06.110Z",
+      "type": "query.issued",
+      "payload": {
+        "query_id": "q_flood",
+        "text": "Halvern mill 1931 flood damage survey"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 26,
+      "ts": "2026-11-18T09:30:06.130Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_12",
+        "from": "q_flood",
+        "to": "q_working",
+        "relation": "derived_from",
+        "origin": "pipeline"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 27,
+      "ts": "2026-11-18T09:30:06.190Z",
+      "type": "source.listed",
+      "payload": {
+        "source_id": "src_archive",
+        "url": "https://county-archive.example/collections/mills/halvern-survey.pdf",
+        "title": "Survey of the Halvern mill, 1934 (scanned report)",
+        "snippet": "Report on the condition of the dam, sea gates and machinery following the breach of January 1931…"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 28,
+      "ts": "2026-11-18T09:30:06.210Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_13",
+        "from": "src_archive",
+        "to": "q_flood",
+        "relation": "derived_from",
+        "origin": "pipeline",
+        "meta": {
+          "rank": 1
+        }
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 29,
+      "ts": "2026-11-18T09:30:07.410Z",
+      "type": "source.failed",
+      "payload": {
+        "source_id": "src_archive",
+        "reason": "HTTP 403 Forbidden"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 30,
+      "ts": "2026-11-18T09:30:08.110Z",
+      "type": "claim.emitted",
+      "payload": {
+        "claim_id": "c_built",
+        "index": 0,
+        "text": "The Halvern tide mill was built in 1687."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 31,
+      "ts": "2026-11-18T09:30:08.130Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_14",
+        "from": "p_built_1687",
+        "to": "c_built",
+        "relation": "supports",
+        "origin": "model"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 32,
+      "ts": "2026-11-18T09:30:08.150Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_15",
+        "from": "p_erected_1712",
+        "to": "c_built",
+        "relation": "contradicts",
+        "origin": "model"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 33,
+      "ts": "2026-11-18T09:30:08.850Z",
+      "type": "claim.emitted",
+      "payload": {
+        "claim_id": "c_flood",
+        "index": 1,
+        "text": "A storm surge breached its dam in January 1931, and the mill stopped working."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 34,
+      "ts": "2026-11-18T09:30:08.870Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_16",
+        "from": "p_flood_1931",
+        "to": "c_flood",
+        "relation": "supports",
+        "origin": "model"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 35,
+      "ts": "2026-11-18T09:30:09.570Z",
+      "type": "claim.emitted",
+      "payload": {
+        "claim_id": "c_reopened",
+        "index": 2,
+        "text": "Volunteers restored it, and it ground wheat again in June 2009."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 36,
+      "ts": "2026-11-18T09:30:09.590Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_17",
+        "from": "p_reopened_2009",
+        "to": "c_reopened",
+        "relation": "supports",
+        "origin": "model"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 37,
+      "ts": "2026-11-18T09:30:10.290Z",
+      "type": "claim.emitted",
+      "payload": {
+        "claim_id": "c_today",
+        "index": 3,
+        "text": "Today it still mills flour, but only on monthly open days between April and October."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 38,
+      "ts": "2026-11-18T09:30:10.310Z",
+      "type": "link.created",
+      "payload": {
+        "link_id": "l_18",
+        "from": "p_reopened_2009",
+        "to": "c_today",
+        "relation": "supports",
+        "origin": "model"
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 39,
+      "ts": "2026-11-18T09:30:11.010Z",
+      "type": "claim.emitted",
+      "payload": {
+        "claim_id": "c_oldest",
+        "index": 4,
+        "text": "It is probably one of the oldest tide mills on that coast still able to grind."
+      }
+    },
+    {
+      "v": 1,
+      "run_id": "run_reference",
+      "seq": 40,
+      "ts": "2026-11-18T09:30:11.210Z",
+      "type": "run.completed",
+      "payload": {
+        "status": "ok",
+        "usage": {
+          "input_tokens": 6412,
+          "output_tokens": 187
+        }
+      }
+    }
+  ],
+  "snapshots": {
+    "snap_trust": {
+      "source_id": "src_trust",
+      "url": "https://halvern-mill-trust.example/history",
+      "title": "History of the mill — Halvern Tide Mill Trust",
+      "fetched_at": "2026-11-18T09:30:01.960Z",
+      "content_hash": "b3babe1bcf2fa86b3ff8df7293b1482cf35ae6c7793a00ecbc55d500dd204cc5",
+      "text": "History of the mill\n\nHalvern Tide Mill stands at the head of Saltmarsh Creek, where the estuary narrows enough for a short dam to hold back a pond of about four acres. Twice a day the rising tide fills the pond through a pair of sea gates; when the tide turns, the gates close under the weight of the water, and the miller releases it past the wheel.\n\nOrigins\n\nThe mill was built in 1687 for Josiah Penhallow, a grain merchant who held the lease on the creek. The date is carved on the lintel above the cart door, and it matches the entry for the first year of rent in the estate ledger. Penhallow's mill had a single undershot wheel and two pairs of stones.\n\nThe building visitors see today is largely the original timber frame. The brick wheel house on the seaward side is later: it replaced the first one, which was lost in a winter storm.\n\nWorking life\n\nFor two and a half centuries the mill ground wheat and barley for the villages along the creek. A second wheel was added in the 1790s, and a steam engine was installed in 1884 so that milling could continue at neap tides, when the pond did not fill.\n\nThe flood\n\nIn January 1931 a storm surge overtopped the dam and breached it in two places. The wheel pit was filled with silt and the lower floor stood in water for nine days. The mill never worked commercially again: it stood idle from 1931 until the trust was formed in 1996.\n\nThe trust\n\nThe Halvern Tide Mill Trust bought the building for a nominal sum and began repairs to the dam the following year. The history of the restoration is told on a separate page.\n"
+    },
+    "snap_gazetteer": {
+      "source_id": "src_gazetteer",
+      "url": "https://coastal-gazetteer.example/entries/halvern",
+      "title": "Halvern — The Coastal Gazetteer",
+      "fetched_at": "2026-11-18T09:30:03.230Z",
+      "content_hash": "55559ab87369bd71ecb543a77d44fdc9c4316ca586d9b7bb4ff635ec16666644",
+      "text": "Halvern\n\nHalvern is a village and former port on the north bank of the Saltmarsh estuary. Its population at the last count was 1,140.\n\nThe settlement grew around a quay that served the grain trade. The quay silted up during the nineteenth century and commercial traffic ceased before 1900. The parish church of St Brannoc retains a twelfth-century font.\n\nNotable buildings\n\nTide mill. The tide mill at the head of the creek was erected in 1712 and is among the better preserved examples in the region. It is owned by a charitable trust and is open to visitors on certain days.\n\nCustom house. A small brick custom house of 1765 faces the old quay. It is now a private dwelling.\n\nTransport\n\nThe village is reached by a single road from the north. The branch railway closed in 1962; the station building survives as a café.\n"
+    },
+    "snap_courier": {
+      "source_id": "src_courier",
+      "url": "https://estuary-courier.example/news/tide-mill-turns-again",
+      "title": "Halvern tide mill turns again after 78 years — Estuary Courier",
+      "fetched_at": "2026-11-18T09:30:05.340Z",
+      "content_hash": "8c7ba04aea36be4bfd0d2e71411f56ed5a2e0498cf1d31fcdd223847f41adff6",
+      "text": "Halvern tide mill turns again after 78 years\n\nThe great wheel at Halvern tide mill turned under its own tide on Saturday for the first time since the flood of 1931, watched by several hundred people on the dam.\n\nThe moment capped thirteen years of work by volunteers, who rebuilt the sea gates, dug some 600 tonnes of silt out of the wheel pit and re-cut the oak teeth of the pit wheel by hand.\n\nAfter thirteen years of volunteer work, the mill ground its first sack of wheat in June 2009. It now mills on open days only, held on the first Sunday of each month from April to October.\n\n\"We were told it could not be done without replacing the frame,\" said the trust's chair, Morwenna Tregear. \"The frame is the one thing we did not have to replace.\"\n\nThe trust does not plan to run the mill as a business. The first flour was baked into loaves that were handed out on the quay, and later batches will be sold to visitors.\n\nInsurance and the cost of maintaining the dam remain the trust's main worries. A public appeal for the next phase of repairs opens in the autumn.\n"
+    }
+  }
+}
