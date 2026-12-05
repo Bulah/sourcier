@@ -1,0 +1,15 @@
+# SearXNG settings for Sourcier. Everything not set here keeps SearXNG's default.
+use_default_settings: true
+
+server:
+  # No rate limiter: the only client is the Sourcier server on this machine.
+  limiter: false
+  image_proxy: false
+
+search:
+  # Sourcier reads results as JSON. SearXNG answers 403 to format=json unless
+  # the format is listed here.
+  formats:
+    - html
+    - json
+  safe_search: 0

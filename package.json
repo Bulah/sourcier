@@ -10,7 +10,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --filter @sourcier/viewer dev",
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:demo": "pnpm --parallel --filter \"./apps/*\" dev:demo",
+    "start": "pnpm build && pnpm --filter @sourcier/server start",
     "build": "pnpm --filter @sourcier/viewer build",
     "preview": "pnpm --filter @sourcier/viewer preview",
     "test": "pnpm -r test",

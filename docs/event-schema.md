@@ -155,6 +155,22 @@ A run is exported as one JSON document: the events, and the snapshots they point
 Note that a run file holds the full text of every page that was opened. Sharing one publicly
 republishes that text; a reduced export is an open question for milestone 2.
 
+## Live transport
+
+The server streams a run as Server-Sent Events at `GET /api/runs/{run_id}/events`. The stream
+carries exactly what a run file holds, in two kinds of message:
+
+| SSE message       | `id`  | `data`                                  |
+| ----------------- | ----- | --------------------------------------- |
+| unnamed           | `seq` | one event envelope                      |
+| `event: snapshot` | none  | `{ "id": "snap_…", "snapshot": { … } }` |
+| `event: end`      | none  | `{}`, then the server closes the stream |
+
+A snapshot is always sent before the `source.opened` event that refers to it. Events are sent in
+`seq` order, stored ones first. A client that reconnects with `Last-Event-ID` receives the events
+after that `seq`. A client builds a run file by appending what it receives, and `GET
+/api/runs/{run_id}/export` returns the same file.
+
 ## Compatibility
 
 Adding an event type is a compatible change, thanks to invariant 6. Adding an optional field to a

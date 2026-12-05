@@ -205,6 +205,91 @@ code {
   font-size: 0.9rem;
 }
 
+.ask {
+  padding: 0.6rem 1rem 0;
+}
+
+.ask__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ask__form input {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 1rem;
+}
+
+.ask__form select {
+  max-width: 22rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 0.3rem 0.4rem;
+}
+
+.ask__note {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.ask__error {
+  color: var(--contradicts);
+  font-weight: 600;
+}
+
+button.primary:not([class*="react-flow"]) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+button.small:not([class*="react-flow"]),
+a.button.small {
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.live-state::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.live-state.state-streaming::before {
+  background: var(--supports);
+}
+
+.live-state.state-lost {
+  color: var(--contradicts);
+}
+
+.run__error {
+  margin: 0.4rem 0.9rem 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px dashed var(--contradicts);
+  border-radius: 6px;
+  background: var(--contradicts-soft);
+  color: var(--contradicts);
+  font-size: 0.9rem;
+}
+
 .load-error {
   display: flex;
   align-items: flex-start;
@@ -282,6 +367,7 @@ h2 {
 }
 
 .run__meta {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 0.9rem;

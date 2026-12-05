@@ -11,7 +11,10 @@ pnpm dev      # viewer with the demo run
 pnpm check    # lint, formatting, types, tests, build: what CI runs
 ```
 
-Nothing in milestone 1 needs an API key or a network connection.
+Tests never need an API key, Docker or a network connection: the server's tests replace the
+model, the search engine and the web with stand-ins (`apps/server/test/helpers.ts`, and
+`apps/server/src/demo/world.ts` for a whole recorded run). `pnpm dev:demo` runs the live pipeline
+the same way. To work against the real services, see "Asking your own questions" in the README.
 
 ## Layout
 
@@ -19,6 +22,7 @@ Nothing in milestone 1 needs an API key or a network connection.
 | ----------------- | --------------------------------------------------------------- |
 | `packages/schema` | Event schemas, `parseRun`, `validateRun`, `reduce`              |
 | `apps/viewer`     | The React viewer                                                |
+| `apps/server`     | The local server: research loop, SSE, SQLite                    |
 | `fixtures/`       | Run files: `valid/` and `invalid/`                              |
 | `docs/`           | `event-schema.md` is the contract; `architecture.md` the design |
 
@@ -66,6 +70,8 @@ To see a fixture in the viewer, run `pnpm dev` and drop the file on the page.
 - **The six principles** in [docs/architecture.md](docs/architecture.md) are not negotiable in a
   pull request. In particular: nothing in the interface may present a model-declared link as
   verified, and nothing in the schema or the viewer may depend on a specific LLM provider.
+- **Adding a provider.** Implement `LlmAdapter` from `apps/server/src/llm/adapter.ts` in its own
+  file. No other file may import a provider SDK.
 - **Style.** TypeScript is strict. ESLint and Prettier decide the rest: run `pnpm format` before
   committing.
 - **Tests.** Logic lives in pure functions with tests (`reduce`, `validateRun`, layout, selection,

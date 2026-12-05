@@ -43,14 +43,40 @@ Open the address Vite prints. The demo run loads by itself: no API key, no netwo
 at another run, drop a `.json` run file on the page, for instance one from
 [`fixtures/valid/`](fixtures/valid/).
 
+### Asking your own questions
+
+Sourcier runs on your machine with your own API key. Besides Node, this needs Docker, for the
+search engine.
+
+1. Start the search engine, a local [SearXNG](https://docs.searxng.org/) instance:
+
+   ```sh
+   docker compose up -d
+   ```
+
+2. Give Sourcier access to a model. Copy `.env.example` to `.env` and put your Anthropic API key
+   in it. The file is ignored by git, and the key never leaves the server process.
+
+3. Run `pnpm dev`, open the page, and type a question in the box at the top.
+
+The graph builds while the model works. When the run ends, **Export (.json)** saves it as a run
+file that anyone can replay in the viewer, online or offline. Runs are also kept in a local SQLite
+database (`data/sourcier.db`) and listed under "Earlier runs".
+
+A run file contains the full text of every page that was read. Keep that in mind before you
+publish one.
+
+To try the live pipeline with no API key and no Docker, run `pnpm dev:demo`: the model, the
+search engine and the web are replaced by a recorded script, and the run says so.
+
 Other commands:
 
-| Command                | What it does                                         |
-| ---------------------- | ---------------------------------------------------- |
-| `pnpm test`            | Runs the tests of the schema and of the viewer       |
-| `pnpm check`           | Lint, formatting, types, tests and build, as CI does |
-| `pnpm validate <file>` | Checks one or more run files and lists what is wrong |
-| `pnpm build`           | Builds the static viewer into `apps/viewer/dist`     |
+| Command                | What it does                                                  |
+| ---------------------- | ------------------------------------------------------------- |
+| `pnpm start`           | Builds the viewer and serves everything from one local server |
+| `pnpm test`            | Runs the tests of the schema, the server and the viewer       |
+| `pnpm check`           | Lint, formatting, types, tests and build, as CI does          |
+| `pnpm validate <file>` | Checks one or more run files and lists what is wrong          |
 
 ## How it fits together
 
@@ -61,19 +87,21 @@ and has no other data channel.
 | ----------------- | -------------------------------------------------------------------------- |
 | `packages/schema` | Zod schemas of the events, run validation, the events-to-graph reducer     |
 | `apps/viewer`     | React interface: graph, answer panel, source inspector, replay controls    |
+| `apps/server`     | Local server: research loop, search and page reading, SSE stream, SQLite   |
 | `fixtures/`       | Hand-written runs, used as tests and as the demo                           |
 | `docs/`           | [Event schema](docs/event-schema.md), [architecture](docs/architecture.md) |
 
 ## Roadmap
 
-| Milestone       | Contents                                                                                                                          | Status      |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 1. The contract | Event schema, fixtures, a viewer that replays a run file                                                                          | In progress |
-| 2. Live         | Local server, Anthropic adapter behind a provider-neutral interface, SearXNG search, page reading, SSE stream, SQLite, run export | Planned     |
-| V2              | Verification pass by a second model, triangulation view, observer mode, a second provider                                         | Later       |
+| Milestone       | Contents                                                                                                                          | Status           |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 1. The contract | Event schema, fixtures, a viewer that replays a run file                                                                          | Done             |
+| 2. Live         | Local server, Anthropic adapter behind a provider-neutral interface, SearXNG search, page reading, SSE stream, SQLite, run export | Built, see below |
+| V2              | Verification pass by a second model, triangulation view, observer mode, a second provider                                         | Later            |
 
-Milestone 1 makes no LLM call at all. The MVP is reached at the end of milestone 2: a real
-question builds the graph live, then the run is exported and replayed.
+Milestone 2 is built and covered by tests that replace the model, the search engine and the web
+with stand-ins. See [docs/architecture.md](docs/architecture.md) for what has and has not been run
+against the real services.
 
 ## Contributing
 

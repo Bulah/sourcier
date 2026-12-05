@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RunError, RunFile } from "@sourcier/schema";
 import demoText from "../../../fixtures/valid/reference.run.json?raw";
+import { AskBar } from "./components/AskBar.tsx";
+import { LiveRun } from "./components/LiveRun.tsx";
 import { RunView } from "./components/RunView.tsx";
 import { useI18n } from "./i18n/I18n.tsx";
 import { LOCALES } from "./i18n/strings.ts";
+import { findServer } from "./model/live.ts";
+import type { ServerInfo } from "./model/live.ts";
 import { loadRunText } from "./model/loadFile.ts";
 
 // The demo goes through the same parsing and validation as any dropped file.
@@ -11,13 +15,14 @@ const demo = loadRunText(demoText);
 if (!demo.ok) throw new Error("The embedded demo run is invalid.");
 const demoRun: RunFile = demo.run;
 
-interface Loaded {
-  run: RunFile;
-  /** File name, or `null` for the embedded demo. */
-  name: string | null;
+/** What is on screen: a run read from a file, or one followed on the server. */
+type Loaded = {
   /** Changes on every load, so that a new run starts from a clean state. */
   key: number;
-}
+} & (
+  | { kind: "file"; run: RunFile; /** `null` for the embedded demo. */ name: string | null }
+  | { kind: "live"; runId: string }
+);
 
 type LoadFailure =
   | { name: string; reason: "json"; message: string }
@@ -27,7 +32,8 @@ const MAX_ERRORS_SHOWN = 8;
 
 export function App() {
   const { t, locale, setLocale } = useI18n();
-  const [loaded, setLoaded] = useState<Loaded>({ run: demoRun, name: null, key: 0 });
+  const [loaded, setLoaded] = useState<Loaded>({ kind: "file", run: demoRun, name: null, key: 0 });
+  const [server, setServer] = useState<ServerInfo | null>(null);
   const [failure, setFailure] = useState<LoadFailure | null>(null);
   const [dragging, setDragging] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -36,13 +42,36 @@ export function App() {
     const result = loadRunText(await file.text());
     if (result.ok) {
       setFailure(null);
-      setLoaded((previous) => ({ run: result.run, name: file.name, key: previous.key + 1 }));
+      setLoaded((previous) => ({
+        kind: "file",
+        run: result.run,
+        name: file.name,
+        key: previous.key + 1,
+      }));
     } else if (result.reason === "json") {
       setFailure({ name: file.name, reason: "json", message: result.message });
     } else {
       setFailure({ name: file.name, reason: "invalid", errors: result.errors });
     }
   }, []);
+
+  // The published demo has no server; a local install does.
+  useEffect(() => {
+    let cancelled = false;
+    void findServer().then((info) => {
+      if (!cancelled) setServer(info);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const openRun = useCallback((runId: string) => {
+    setFailure(null);
+    setLoaded((previous) => ({ kind: "live", runId, key: previous.key + 1 }));
+  }, []);
+
+  const isDemo = loaded.kind === "file" && loaded.name === null;
 
   // A file can be dropped anywhere on the page.
   useEffect(() => {
@@ -88,12 +117,17 @@ export function App() {
           Sourcier <span className="app__tagline">{t("app.tagline")}</span>
         </h1>
         <div className="app__actions">
-          {loaded.name !== null && (
+          {!isDemo && (
             <button
               type="button"
               onClick={() => {
                 setFailure(null);
-                setLoaded((previous) => ({ run: demoRun, name: null, key: previous.key + 1 }));
+                setLoaded((previous) => ({
+                  kind: "file",
+                  run: demoRun,
+                  name: null,
+                  key: previous.key + 1,
+                }));
               }}
             >
               {t("app.demo")}
@@ -163,13 +197,27 @@ export function App() {
         </div>
       )}
 
-      <RunView
-        key={loaded.key}
-        run={loaded.run}
-        label={
-          loaded.name === null ? t("app.source.demo") : t("app.source.file", { name: loaded.name })
-        }
-      />
+      {server && (
+        <AskBar
+          server={server}
+          currentRunId={loaded.kind === "live" ? loaded.runId : null}
+          onOpenRun={openRun}
+        />
+      )}
+
+      {loaded.kind === "live" ? (
+        <LiveRun key={loaded.key} runId={loaded.runId} />
+      ) : (
+        <RunView
+          key={loaded.key}
+          run={loaded.run}
+          label={
+            loaded.name === null
+              ? t("app.source.demo")
+              : t("app.source.file", { name: loaded.name })
+          }
+        />
+      )}
 
       {dragging && (
         <div className="drop-overlay" aria-hidden="true">

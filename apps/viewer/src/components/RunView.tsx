@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { buildGraph, isKnownEvent } from "@sourcier/schema";
 import type { EventOf, EventType, RunFile } from "@sourcier/schema";
 import { GraphView } from "../graph/GraphView.tsx";
@@ -27,7 +28,16 @@ function findEvent<T extends EventType>(run: RunFile, type: T): EventOf<T> | und
 }
 
 /** One run on screen. The event log is its only input: everything shown is replayed from it. */
-export function RunView({ run, label }: { run: RunFile; label: string }) {
+interface RunViewProps {
+  run: RunFile;
+  label: string;
+  /** The log is still growing: new nodes are animated in as they arrive. */
+  live?: boolean;
+  /** Extra controls for this run, shown next to its description. */
+  actions?: ReactNode;
+}
+
+export function RunView({ run, label, live = false, actions }: RunViewProps) {
   const { t, formatNumber } = useI18n();
   const replay = useReplay(run.events.length);
   const [selection, setSelection] = useState<Selection>(noSelection);
@@ -39,8 +49,9 @@ export function RunView({ run, label }: { run: RunFile; label: string }) {
 
   const current = replay.cursor > 0 ? run.events[replay.cursor - 1] : undefined;
   const meta = findEvent(run, "run.started")?.payload;
-  const usage =
-    graph.status === "running" ? undefined : findEvent(run, "run.completed")?.payload.usage;
+  const completed = graph.status === "running" ? undefined : findEvent(run, "run.completed");
+  const usage = completed?.payload.usage;
+  const failure = completed?.payload.error;
 
   return (
     <main className="run">
@@ -61,15 +72,21 @@ export function RunView({ run, label }: { run: RunFile; label: string }) {
                 })}
               </span>
             )}
+            {actions}
           </p>
         </div>
+        {failure !== undefined && (
+          <p className="run__error" role="status">
+            {t("run.error", { message: failure })}
+          </p>
+        )}
         <ReplayControls replay={replay} current={current} />
         <div className="graph-area__canvas">
           <GraphView
             graph={graph}
             bounds={bounds}
             highlight={highlight}
-            latestSeq={replay.playing ? current?.seq : undefined}
+            latestSeq={replay.playing || live ? current?.seq : undefined}
             onSelectNode={(nodeId) => {
               const next = selectNode(graph, nodeId);
               if (next) setSelection(next);

@@ -25,6 +25,24 @@ const en = {
   "run.status.error": "Run ended with an error",
   "run.status.aborted": "Run aborted",
   "run.usage": "{input} tokens in, {output} out",
+  "run.error": "The run stopped: {message}",
+
+  "ask.label": "Question to research",
+  "ask.placeholder": "Ask a question to research on the web…",
+  "ask.submit": "Research",
+  "ask.failed": "The run could not be started: {message}",
+  "ask.server":
+    "Answers come from {model} ({provider}), running on your machine's Sourcier server.",
+  "runs.label": "Earlier runs",
+  "runs.choose": "Earlier runs…",
+  "live.label": "Live run",
+  "live.connecting": "Connecting…",
+  "live.streaming": "Receiving events",
+  "live.lost": "Connection to the server lost",
+  "live.stop": "Stop",
+  "live.export": "Export (.json)",
+  "live.export.note":
+    "The exported file contains the full text of every page that was read. Think before publishing it.",
 
   "replay.title": "Replay",
   "replay.restart": "Restart",
@@ -129,6 +147,24 @@ const fr: Record<StringKey, string> = {
   "run.status.error": "Run terminé sur une erreur",
   "run.status.aborted": "Run interrompu",
   "run.usage": "{input} tokens en entrée, {output} en sortie",
+  "run.error": "Le run s'est arrêté : {message}",
+
+  "ask.label": "Question à rechercher",
+  "ask.placeholder": "Posez une question à rechercher sur le web…",
+  "ask.submit": "Rechercher",
+  "ask.failed": "Le run n'a pas pu démarrer : {message}",
+  "ask.server":
+    "Les réponses viennent de {model} ({provider}), via le serveur Sourcier de votre machine.",
+  "runs.label": "Runs précédents",
+  "runs.choose": "Runs précédents…",
+  "live.label": "Run en direct",
+  "live.connecting": "Connexion…",
+  "live.streaming": "Réception des évènements",
+  "live.lost": "Connexion au serveur perdue",
+  "live.stop": "Arrêter",
+  "live.export": "Exporter (.json)",
+  "live.export.note":
+    "Le fichier exporté contient le texte intégral de chaque page lue. À considérer avant de le publier.",
 
   "replay.title": "Rejeu",
   "replay.restart": "Revenir au début",

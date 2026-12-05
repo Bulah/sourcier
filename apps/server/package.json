@@ -1,0 +1,22 @@
+{
+  "name": "@sourcier/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sourcier server: runs the research loop, records the event log, streams it over SSE.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch src/main.ts",
+    "dev:demo": "node --watch src/main.ts --demo",
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@mozilla/readability": "^0.6.0",
+    "@sourcier/schema": "workspace:*",
+    "linkedom": "^0.18.15",
+    "zod": "^4.6.7"
+  }
+}

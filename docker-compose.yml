@@ -1,0 +1,21 @@
+# The search engine Sourcier queries. Start it with: docker compose up -d
+# It listens on this machine only (127.0.0.1:8080).
+services:
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+      # Signs the instance's own cookies. The instance is not exposed beyond
+      # this machine; set SEARXNG_SECRET in .env if you change that.
+      - SEARXNG_SECRET=${SEARXNG_SECRET:-sourcier-local-instance}
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID

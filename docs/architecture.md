@@ -31,10 +31,70 @@ These hold for every part of the project.
 The viewer of milestone 1 and the viewer of milestone 2 are the same code. In milestone 1 it reads
 a file; in milestone 2 it also reads an SSE stream that carries the same events.
 
+## The server (milestone 2)
+
+`apps/server` is a local Node process bound to the loopback interface. It answers only requests
+whose `Host` and `Origin` are local, since it spends the user's API credits and reads the web on
+request.
+
+| Module             | Role                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `recorder.ts`      | The only writer of the event log: numbers, validates, stores, then publishes           |
+| `store.ts`         | SQLite (Node's built-in `node:sqlite`). Insert-only for events                         |
+| `agent/run.ts`     | The research loop and its four tools                                                   |
+| `llm/adapter.ts`   | The provider-neutral interface: a conversation that takes input and returns tool calls |
+| `llm/anthropic.ts` | The Anthropic implementation, and the only file that imports the SDK                   |
+| `search/search.ts` | SearXNG client                                                                         |
+| `reader/`          | Page fetching with address checks, and HTML-to-text extraction                         |
+| `http/server.ts`   | REST routes, the SSE stream, static files of the built viewer                          |
+| `demo/world.ts`    | Offline stand-ins for model, search and web, built from a run file                     |
+
+### How the model cites
+
+The model works with four tools:
+
+| Tool             | Effect on the log                                                            |
+| ---------------- | ---------------------------------------------------------------------------- |
+| `search`         | `query.issued`, then `source.listed` for new sources and one link per result |
+| `open_page`      | The snapshot is stored, then `source.opened`; or `source.failed`             |
+| `retain_passage` | `passage.retained` and its link to the source                                |
+| `submit_answer`  | `claim.emitted` for each sentence, with its `supports` / `contradicts` links |
+
+To retain a passage the model sends a source id and a quote. The server looks the quote up in the
+snapshot: exactly, or ignoring whitespace layout and typographic variants (curly quotes, dashes).
+A quote that is absent or that occurs twice is refused and the model is told why. The passage
+recorded is always the snapshot's own characters at the range found, so `text ===
+snapshot.text.slice(start, end)` holds by construction, whatever the model typed.
+
+This guarantees that a passage exists in the page as read. It does not check that the passage
+supports the sentence it is attached to: that link stays `origin: "model"`.
+
+The answer is submitted whole. If it cites a passage id that does not exist, nothing is recorded
+and the model is asked to correct it.
+
+### Limits and endings
+
+A run has caps on model turns, searches and pages opened. Whatever happens, including a refusal, a
+provider error, an abort or a server restart, the log ends with `run.completed`, with status
+`error` or `aborted` and a reason.
+
+### Page reading
+
+Only `http(s)` URLs that resolve to public addresses are fetched, each redirect is checked again,
+and responses are capped at 5 MB. Page text given to the model is marked as untrusted content.
+Pages that need JavaScript to render, PDFs and other non-text formats are reported as failed reads.
+
+### What has been run, and what has not
+
+Every part is exercised by tests through stand-ins: the research loop, the tools, the store, the
+HTTP API and the stream. `pnpm dev:demo` runs the same code in the browser with the scripted
+model. The Anthropic adapter type-checks against the SDK, and the SearXNG client follows its
+documented JSON API, but neither had been run against the real service when this was written.
+
 ## Data flow
 
 ```
-events (file today, SSE later)
+events (run file, or SSE stream)
    │  parseRun + validateRun        packages/schema
    ▼
 RunFile ──► buildGraph(events, cursor) = events.slice(0, cursor).reduce(reduce)
